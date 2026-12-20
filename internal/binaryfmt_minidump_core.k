@@ -1,4 +1,4 @@
-namespace core;
+namespace binaryfmt_minidump_core;
 
 import std;
 
