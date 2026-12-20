@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `d06e1f58007a7a1eca6817e14a32927872bb1852`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `8191cce98cdd10b75afb0d696f3744ee2c9856bd`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为小型转储（Minidump）流读取器，校验 MDMP 魔数、流目录偏移与目标流的 RVA+DataSize 不越界。
 - [独立判据及枚举](model.k) 生成 12 个观察值，期望为真的有 1 个，为假的有 11 个。
 - 输入边界为MDMP 魔数、流类型查询与 RVA/长度截断共 24 组 Minidump 读取验证。
-- 契约文件 SHA-256 为 `1b98eea86d6afe2a11513d4065d04dbf7dd8d73047b98bd13be600e4360ddfe7`。
+- 契约文件 SHA-256 为 `a305151349f8df1b221f52baba04f12772cc049cdd5cd01701fec00a79bd062d`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `            if !core::fits(b.len, rva, dsz) {` 改为 `            if rva < 0 {` 后，第 8 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `            if !binaryfmt_minidump_core::fits(b.len, rva, dsz) {` 改为 `            if rva < 0 {` 后，第 8 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

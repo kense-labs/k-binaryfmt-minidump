@@ -1,6 +1,6 @@
 # k-binaryfmt-minidump
 
-K1174 · 小型转储读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1174 · 小型转储读取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 小型转储（Minidump）流读取器，校验 MDMP 魔数、流目录偏移与目标流的 RVA+DataSize 不越界。
 
@@ -11,7 +11,7 @@ K1174 · 小型转储读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import binaryfmt_minidump;`：
 
 ```sh
-k add kense-labs/k-binaryfmt-minidump --version "^0.1.0"
+k add kense-labs/k-binaryfmt-minidump --version "^0.1.1"
 k lock
 k audit
 ```
