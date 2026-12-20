@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `8191cce98cdd10b75afb0d696f3744ee2c9856bd`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `c4b4bdde62b588e4e1fc412e3b3529084973edd7`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为小型转储（Minidump）流读取器，校验 MDMP 魔数、流目录偏移与目标流的 RVA+DataSize 不越界。
 - [独立判据及枚举](model.k) 生成 12 个观察值，期望为真的有 1 个，为假的有 11 个。
 - 输入边界为MDMP 魔数、流类型查询与 RVA/长度截断共 24 组 Minidump 读取验证。
