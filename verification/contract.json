@@ -1,0 +1,8 @@
+{
+  "scope": "小型转储（Minidump）流读取器，校验 MDMP 魔数、流目录偏移与目标流的 RVA+DataSize 不越界。",
+  "domain": "MDMP 魔数、流类型查询与 RVA/长度截断共 24 组 Minidump 读取验证。",
+  "mutant": [
+    "            if !core::fits(b.len, rva, dsz) {",
+    "            if rva < 0 {"
+  ]
+}
