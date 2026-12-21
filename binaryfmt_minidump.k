@@ -10,7 +10,7 @@ struct StreamSlice {
     size: i64  = 0,
 }
 
-fn minidump_diagnostic(rc: i64) -> const u8[:] {
+inline fn minidump_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid Minidump MDMP magic or directory header"; }
     if rc == 2 { return "minidump stream RVA+size exceeds file bounds"; }
@@ -18,7 +18,7 @@ fn minidump_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // Compact MDMP: [0..4]='MDMP', [4..8]=nstreams, [8..12]=dir_rva, each dir entry: [type(4), size(4), rva(4)]
-fn read_stream(b: const u8[:], want_type: i64) -> StreamSlice {
+inline fn read_stream(b: const u8[:], want_type: i64) -> StreamSlice {
     if b.len < 12 || b[0] != 77 || b[1] != 68 || b[2] != 77 || b[3] != 80 {
         return StreamSlice { ok: false, rc: 1, .. };
     }
